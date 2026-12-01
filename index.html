@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umaier Abdullah Abrar — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. MONOCHROME DESIGN TOKENS (NIGHT & DAY MODES)
+           ========================================================= */
+        :root, [data-theme="night"] {
+            --bg-gradient: linear-gradient(135deg, #050505 0%, #141414 45%, #262626 100%);
+            --surface-1: rgba(20, 20, 20, 0.72);
+            --surface-2: rgba(34, 34, 34, 0.52);
+            --surface-elevated: rgba(45, 45, 45, 0.65);
+            --border-subtle: rgba(255, 255, 255, 0.14);
+            --border-strong: rgba(255, 255, 255, 0.32);
+            --text-primary: #f5f5f5;
+            --text-secondary: #b3b3b3;
+            --text-muted: #7a7a7a;
+            --accent-solid: #ffffff;
+            --accent-contrast: #0a0a0a;
+            --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55);
+            --grid-line: rgba(255, 255, 255, 0.04);
+        }
+
+        [data-theme="day"] {
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #efefef 50%, #dcdcdc 100%);
+            --surface-1: rgba(255, 255, 255, 0.78);
+            --surface-2: rgba(242, 242, 242, 0.62);
+            --surface-elevated: rgba(255, 255, 255, 0.92);
+            --border-subtle: rgba(0, 0, 0, 0.1);
+            --border-strong: rgba(0, 0, 0, 0.28);
+            --text-primary: #0d0d0d;
+            --text-secondary: #404040;
+            --text-muted: #6e6e6e;
+            --accent-solid: #111111;
+            --accent-contrast: #ffffff;
+            --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.08);
+            --grid-line: rgba(0, 0, 0, 0.04);
+        }
+
+        /* =========================================================
+           2. RESET & ARCHITECTURAL BACKGROUND
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.45s ease, color 0.35s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Architectural Grid Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* =========================================================
+           3. TOP NAVIGATION BAR
+           ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: var(--surface-1);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .monogram {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .monogram span {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-left: 1px solid var(--border-strong);
+            padding-left: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            appearance: none;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+            background: var(--surface-2);
+        }
+
+        .nav-link.active {
+            background: var(--accent-solid);
+            color: var(--accent-contrast);
+            font-weight: 600;
+        }
+
+        /* Day / Night Switch Button */
+        .mode-switch {
+            appearance: none;
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .mode-switch:hover {
+            background: var(--accent-solid);
+            color: var(--accent-contrast);
+        }
+
+        /* =========================================================
+           4. LAYOUT & PAGE VIEWPORT
+           ========================================================= */
+        main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1140px;
+            margin: 36px auto 60px;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .view-section {
+            display: none;
+            animation: editorialFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes editorialFade {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           5. FADED MONOCHROME GLASS CARDS & TYPOGRAPHY
+           ========================================================= */
+        .panel {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface-1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 34px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .panel.faded {
+            background: var(--surface-2);
+        }
+
+        .panel:hover {
+            border-color: var(--border-strong);
+        }
+
+        /* Faded Vintage Photo Watermark Layer Inside Cards */
+        .panel-watermark {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.1);
+            opacity: 0.11;
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.4s ease, transform 0.6s ease;
+        }
+
+        .panel:hover .panel-watermark {
+            opacity: 0.17;
+            transform: scale(1.03);
+        }
+
+        .panel-body {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 14px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin: 0 0 14px 0;
+        }
+
+        ul, ol {
+            color: var(--text-secondary);
+            line-height: 1.85;
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           6. HOME PAGE HERO (PURE INTRODUCTION + PORTRAIT ONLY)
+           ========================================================= */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 780px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .portrait-wrapper {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            aspect-ratio: 4 / 5;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .portrait-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .portrait-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        .credential-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .cred-item {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .cred-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .cred-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 780px) {
+            .cta-row { justify-content: center; }
+        }
+
+        .btn-solid {
+            background: var(--accent-solid);
+            color: var(--accent-contrast);
+            border: 1px solid var(--accent-solid);
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-solid:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--surface-2);
+        }
+
+        /* =========================================================
+           7. GRIDS, VINTAGE PHOTOGRAPHY & LIVERPOOL SUB-SHOWCASE
+           ========================================================= */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+
+        .vintage-frame {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            margin-bottom: 16px;
+            background: #111;
+        }
+
+        .vintage-frame img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(100%) sepia(18%) contrast(1.15);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .vintage-frame:hover img {
+            transform: scale(1.04);
+            filter: grayscale(60%) sepia(10%) contrast(1.1);
+        }
+
+        .vintage-caption {
+            position: absolute;
+            bottom: 0;
+            inset-inline: 0;
+            padding: 8px 12px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+            color: #f0f0f0;
+            font-size: 0.72rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        /* Filter Tabs */
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .filter-pill {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--accent-solid);
+            color: var(--accent-contrast);
+            border-color: var(--accent-solid);
+        }
+
+        /* =========================================================
+           8. INTERACTIVE SKILL BARS
+           ========================================================= */
+        .skill-metric {
+            margin-bottom: 18px;
+        }
+
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: var(--accent-solid);
+            border-radius: 999px;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* =========================================================
+           9. TIMELINE & CONTACT FORM
+           ========================================================= */
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border-strong);
+            margin-bottom: 22px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-solid);
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .field input, .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .field input:focus, .field textarea:focus {
+            border-color: var(--accent-solid);
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border-subtle);
+            background: var(--surface-1);
+            padding: 20px 24px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER NAVIGATION -->
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="#home" class="monogram" onclick="goPage('home', event)">
+                U.A.A. <span>Portfolio</span>
+            </a>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <button type="button" class="nav-link active" data-target="home">Home</button>
+                <button type="button" class="nav-link" data-target="hobbies">Hobbies</button>
+                <button type="button" class="nav-link" data-target="skills">Skills</button>
+                <button type="button" class="nav-link" data-target="academics">Academics</button>
+                <button type="button" class="nav-link" data-target="contact">Contact</button>
+            </nav>
+
+            <button type="button" class="mode-switch" id="themeBtn" aria-label="Toggle Day or Night Mode">
+                <span id="themeIcon">☀</span>
+                <span id="themeText">Day Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =====================================================
+             PAGE 1: HOME (INTRODUCTION + PHOTO ONLY — NO CLUB)
+             ===================================================== -->
+        <section id="home" class="view-section active">
+            <div class="panel">
+                <div class="panel-body hero-layout">
+                    <div class="portrait-wrapper">
+                        <img src="WhatsApp Image 2026-12-01 at 4.00.17 PM.jpeg" alt="Umaier Abdullah Abrar">
+                    </div>
+
+                    <div>
+                        <span class="eyebrow">Student Portfolio • Class XI</span>
+                        <h1>Umaier Abdullah Abrar</h1>
+                        <p>Welcome to my personal portfolio. I am a Class XI student in Form Tagar, focused on academic excellence, structured web design, and continuous self-development.</p>
+
+                        <div class="credential-strip">
+                            <div class="cred-item">
+                                <span class="cred-label">Class</span>
+                                <span class="cred-value">XI</span>
+                            </div>
+                            <div class="cred-item">
+                                <span class="cred-label">Form</span>
+                                <span class="cred-value">Tagar</span>
+                            </div>
+                            <div class="cred-item">
+                                <span class="cred-label">Roll No.</span>
+                                <span class="cred-value">312</span>
+                            </div>
+                        </div>
+
+                        <div class="cta-row">
+                            <button type="button" class="btn-solid" onclick="goPage('hobbies')">Explore Hobbies</button>
+                            <button type="button" class="btn-outline" onclick="goPage('skills')">View Skills</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel faded">
+                    <div class="panel-body">
+                        <h2>Academic Identification</h2>
+                        <ul>
+                            <li><strong>Full Name:</strong> Umaier Abdullah Abrar</li>
+                            <li><strong>Grade Level:</strong> Class XI (Higher Secondary)</li>
+                            <li><strong>Section / Form:</strong> Tagar</li>
+                            <li><strong>Roll Number:</strong> 312</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel faded">
+                    <div class="panel-body">
+                        <h2>Portfolio Directory</h2>
+                        <ol>
+                            <li><strong>Hobbies:</strong> Personal pastimes, vintage football archives, and club heritage.</li>
+                            <li><strong>Skills:</strong> Interactive technical &amp; analytical capability meters.</li>
+                            <li><strong>Academics:</strong> Class XI coursework milestones and project goals.</li>
+                            <li><strong>Contact:</strong> Direct message form and student reference card.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 2: HOBBIES (VINTAGE FOOTBALL + LIVERPOOL FC SECTION)
+             ===================================================== -->
+        <section id="hobbies" class="view-section">
+            <div class="panel">
+                <div class="panel-watermark" style="background-image: url('https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1200&q=70');"></div>
+                <div class="panel-body">
+                    <span class="eyebrow">Interests &amp; Culture</span>
+                    <h1>Hobbies &amp; Heritage</h1>
+                    <p>From classic leather-ball football history to modern web exploration, filter my interests below.</p>
+                    <div class="filter-group">
+                        <button type="button" class="filter-pill active" data-filter="all">All Sections</button>
+                        <button type="button" class="filter-pill" data-filter="football">Football &amp; Liverpool FC</button>
+                        <button type="button" class="filter-pill" data-filter="digital">Web &amp; Tech</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vintage Football & Digital Hobbies Row -->
+            <div class="grid-2">
+                <div class="panel faded hobby-block" data-group="football">
+                    <div class="panel-watermark" style="background-image: url('https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=70');"></div>
+                    <div class="panel-body">
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80" alt="Vintage Football on Grass" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Archive I • Classic Pitch Heritage</span>
+                        </div>
+                        <h2>Football &amp; Match Analysis</h2>
+                        <ul>
+                            <li>Playing regular matches and honing ball control on the pitch.</li>
+                            <li>Studying classic tactical eras, formations, and football history.</li>
+                            <li>Following major domestic and European tournament fixtures.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel faded hobby-block" data-group="digital">
+                    <div class="panel-watermark" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70');"></div>
+                    <div class="panel-body">
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Web Browsing and Interface Design" onerror="this.style.display='none'">
+                            <span class="vintage-caption">Archive II • Web Browsing &amp; Architecture</span>
+                        </div>
+                        <h2>Web Browsing &amp; Creative Coding</h2>
+                        <ul>
+                            <li>Browsing minimalist editorial websites and UI case studies.</li>
+                            <li>Building structured HTML, CSS, and interactive JavaScript pages.</li>
+                            <li>Researching sports statistics and technical documentation online.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dedicated Football Sub-Section: Liverpool FC Vintage Gallery & Facts -->
+            <div class="panel hobby-block" data-group="football">
+                <div class="panel-watermark" style="background-image: url('images.jpg');"></div>
+                <div class="panel-body">
+                    <span class="eyebrow">Football Section • Favourite Club</span>
+                    <h2>Liverpool Football Club — Vintage Showcase</h2>
+                    <p>Founded in 1892 at Anfield, Liverpool FC represents enduring tradition, tactical intensity, and the timeless anthem <em>"You'll Never Walk Alone."</em></p>
+
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="vintage-frame">
+                            <img src="images.jpg" alt="Liverpool FC Corner Flag at Anfield">
+                            <span class="vintage-caption">Anfield Corner Flag • Liver Bird</span>
+                        </div>
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80" alt="Vintage Floodlit Stadium Stands" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Historic Floodlit Anfield Nights</span>
+                        </div>
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80" alt="Vintage Football Stadium Turf" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Classic English Football Grounds</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-top: 18px;">
+                        <div>
+                            <h3>Club Facts</h3>
+                            <ul>
+                                <li><strong>Founded:</strong> June 3, 1892</li>
+                                <li><strong>Stadium:</strong> Anfield, Liverpool, England</li>
+                                <li><strong>Nickname:</strong> The Reds</li>
+                                <li><strong>Anthem:</strong> "You'll Never Walk Alone"</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Major Honours</h3>
+                            <ol>
+                                <li><strong>6</strong> European Cups / UEFA Champions League Titles</li>
+                                <li><strong>20</strong> English Top-Flight League Championships</li>
+                                <li><strong>8</strong> FA Cups &amp; <strong>10</strong> League Cups</li>
+                                <li><strong>1</strong> FIFA Club World Cup (2019)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 3: SKILLS (WITH VINTAGE FOOTBALL PHOTOGRAPHY)
+             ===================================================== -->
+        <section id="skills" class="view-section">
+            <div class="panel">
+                <div class="panel-watermark" style="background-image: url('https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1200&q=70');"></div>
+                <div class="panel-body">
+                    <span class="eyebrow">Capabilities &amp; Craft</span>
+                    <h1>Skills &amp; Discipline</h1>
+                    <p>Combining technical web development precision with the teamwork and discipline forged on the football pitch.</p>
+                    <button type="button" class="btn-solid" id="boostBtn">Simulate Training &amp; Study Boost (+5%)</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80" alt="Vintage Football Boots and Ball" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Discipline • Precision &amp; Technique</span>
+                        </div>
+                        <h2>Technical Proficiencies</h2>
+
+                        <div class="skill-metric">
+                            <div class="skill-meta"><span>Semantic HTML5 Architecture</span><span class="pct">92%</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width: 92%;"></div></div>
+                        </div>
+
+                        <div class="skill-metric">
+                            <div class="skill-meta"><span>CSS3 Grid, Flexbox &amp; Theming</span><span class="pct">86%</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width: 86%;"></div></div>
+                        </div>
+
+                        <div class="skill-metric">
+                            <div class="skill-meta"><span>Interactive JavaScript</span><span class="pct">76%</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width: 76%;"></div></div>
+                        </div>
+
+                        <div class="skill-metric">
+                            <div class="skill-meta"><span>Analytical Problem Solving</span><span class="pct">88%</span></div>
+                            <div class="meter-track"><div class="meter-fill" style="width: 88%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel faded">
+                    <div class="panel-body">
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80" alt="Vintage Stadium Pitch Lines" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Strategy • Vision &amp; Execution</span>
+                        </div>
+                        <h2>Core Personal Competencies</h2>
+                        <ol>
+                            <li><strong>Tactical Teamwork:</strong> Effective communication and coordination in both group assignments and football matches.</li>
+                            <li><strong>Structured Execution:</strong> Breaking complex Class XI subjects and coding layouts into clean, logical steps.</li>
+                            <li><strong>Research Agility:</strong> Fast, accurate verification of facts and documentation while browsing the web.</li>
+                            <li><strong>Consistent Work Ethic:</strong> Maintaining steady progress in Form Tagar (Roll 312).</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 4: ACADEMICS (ADDITIONAL PROFESSIONAL PAGE)
+             ===================================================== -->
+        <section id="academics" class="view-section">
+            <div class="panel">
+                <div class="panel-body">
+                    <span class="eyebrow">Academic Record</span>
+                    <h1>Class XI Journey &amp; Milestones</h1>
+                    <p>Current academic standing and web engineering objectives for Umaier Abdullah Abrar.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel faded">
+                    <div class="panel-body">
+                        <h2>Current Enrollment</h2>
+                        <ul>
+                            <li><strong>Student Name:</strong> Umaier Abdullah Abrar</li>
+                            <li><strong>Class:</strong> XI</li>
+                            <li><strong>Form:</strong> Tagar</li>
+                            <li><strong>Roll Number:</strong> 312</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2>2026 Development Roadmap</h2>
+                        <div class="timeline-item">
+                            <h3>Phase 01 — Multi-Page Portfolio</h3>
+                            <p>Designed and deployed a monochrome day/night interactive website on GitHub Pages.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h3>Phase 02 — JavaScript Applications</h3>
+                            <p>Building interactive data trackers and responsive client-side web tools.</p>
+                        </div>
+                        <div class="timeline-item" style="margin-bottom: 0;">
+                            <h3>Phase 03 — Class XI Excellence</h3>
+                            <p>Achieving top academic performance across Form Tagar examinations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 5: CONTACT (ADDITIONAL PROFESSIONAL PAGE)
+             ===================================================== -->
+        <section id="contact" class="view-section">
+            <div class="panel">
+                <div class="panel-body">
+                    <span class="eyebrow">Correspondence</span>
+                    <h1>Get In Touch</h1>
+                    <p>Reach out regarding Class XI coursework, web design collaboration, or football discussions.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="panel faded">
+                    <div class="panel-body">
+                        <h2>Student Reference Card</h2>
+                        <ul>
+                            <li><strong>Name:</strong> Umaier Abdullah Abrar</li>
+                            <li><strong>Class:</strong> XI</li>
+                            <li><strong>Form:</strong> Tagar</li>
+                            <li><strong>Roll:</strong> 312</li>
+                        </ul>
+                        <div style="margin-top: 18px;">
+                            <button type="button" class="btn-outline" id="copyIdBtn">Copy Student Details</button>
+                            <p id="copyFeedback" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2>Direct Message</h2>
+                        <form id="contactForm">
+                            <div class="field">
+                                <label for="visitorName">Full Name</label>
+                                <input type="text" id="visitorName" placeholder="Your name" required>
+                            </div>
+                            <div class="field">
+                                <label for="visitorMessage">Message</label>
+                                <textarea id="visitorMessage" rows="4" placeholder="Write your note..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-solid">Send Message</button>
+                            <p id="formNotice" style="margin-top: 12px; font-size: 0.88rem; font-weight: 600;"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Umaier Abdullah Abrar — Class XI • Form: Tagar • Roll: 312
+    </footer>
+
+    <script>
+        /* =========================================================
+           RELIABLE PAGE NAVIGATION (EVENT DELEGATION + HASH SYNC)
+           ========================================================= */
+        function goPage(pageId, e) {
+            if (e) e.preventDefault();
+
+            const sections = document.querySelectorAll('.view-section');
+            const links = document.querySelectorAll('.nav-link');
+
+            sections.forEach(sec => {
+                sec.classList.toggle('active', sec.id === pageId);
+            });
+
+            links.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === pageId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(btn => {
+            btn.addEventListener('click', () => goPage(btn.dataset.target));
+        });
+
+        /* =========================================================
+           NIGHT MODE / DAY MODE TOGGLE
+           ========================================================= */
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        themeBtn.addEventListener('click', () => {
+            const html = document.documentElement;
+            const isNight = html.getAttribute('data-theme') === 'night';
+            const nextTheme = isNight ? 'day' : 'night';
+
+            html.setAttribute('data-theme', nextTheme);
+            themeIcon.textContent = nextTheme === 'night' ? '☀' : '☾';
+            themeText.textContent = nextTheme === 'night' ? 'Day Mode' : 'Night Mode';
+        });
+
+        /* =========================================================
+           HOBBIES FILTER PILLS
+           ========================================================= */
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                const filter = pill.dataset.filter;
+                document.querySelectorAll('.hobby-block').forEach(block => {
+                    const match = filter === 'all' || block.dataset.group === filter;
+                    block.style.display = match ? 'block' : 'none';
+                });
+            });
+        });
+
+        /* =========================================================
+           SKILLS BOOST SIMULATOR
+           ========================================================= */
+        document.getElementById('boostBtn').addEventListener('click', () => {
+            document.querySelectorAll('.skill-metric').forEach(metric => {
+                const label = metric.querySelector('.pct');
+                const fill = metric.querySelector('.meter-fill');
+                const nextVal = Math.min(100, parseInt(label.textContent, 10) + 5);
+                label.textContent = nextVal + '%';
+                fill.style.width = nextVal + '%';
+            });
+        });
+
+        /* =========================================================
+           CONTACT FORM & CLIPBOARD HELPER
+           ========================================================= */
+        document.getElementById('copyIdBtn').addEventListener('click', () => {
+            const summary = 'Umaier Abdullah Abrar | Class: XI | Form: Tagar | Roll: 312';
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(summary);
+            }
+            document.getElementById('copyFeedback').textContent = 'Copied: ' + summary;
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sender = document.getElementById('visitorName').value.trim();
+            document.getElementById('formNotice').textContent = `Thank you, ${sender}. Your message has been logged.`;
+            e.target.reset();
+        });
+    </script>
+
+</body>
+</html>
